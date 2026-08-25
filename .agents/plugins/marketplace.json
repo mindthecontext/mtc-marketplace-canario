@@ -1,0 +1,22 @@
+{
+  "name": "mtc-canario",
+  "interface": {
+    "displayName": "MindTheContext · Canario"
+  },
+  "plugins": [
+    {
+      "name": "canario",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/mindthecontext/mtc-canario.git",
+        "path": "dist/codex",
+        "ref": "v0.1.0"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
