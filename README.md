@@ -15,8 +15,8 @@ Existe para comprobar tres cosas que la documentación afirma y que nadie ha vis
 ## Los dos manifiestos
 
 ```
-.claude-plugin/marketplace.json    → mtc-canario · dist/claude · ref v0.1.0
-.agents/plugins/marketplace.json   → mtc-canario · dist/codex  · ref v0.1.0
+.claude-plugin/marketplace.json    → mtc-canario · dist/claude · ref v0.2.0
+.agents/plugins/marketplace.json   → mtc-canario · dist/codex  · ref v0.2.0
 ```
 
 Apuntan al **mismo repositorio y la misma etiqueta**, a subdirectorios distintos. Que la ruta
@@ -25,16 +25,28 @@ respecto de la otra sin que alguien lo haya decidido.
 
 ## Cómo se comprueba
 
-Instalar el plugin en cada plataforma y pedir *«prueba el canario»*. Debe responder, literal:
+Instalar el plugin en cada plataforma y pedir *«prueba el canario»*. Debe responder con la marca
+de la versión que **este catálogo** pide — hoy `v0.2.0`, o sea:
 
 ```
-CANARIO-V1 · vivo
+CANARIO-V2 · vivo
 ```
 
 **El criterio es que la skill se active, no que el plugin aparezca en la lista.** Un plugin puede
 listarse y no cargar: pasó en agosto de 2026, con un manifiesto válido que llevaba campos de la
 otra plataforma. La validación pasó y no cargó nunca.
 
-Para comprobar el pin, `mtc-canario` avanza en `main` a `CANARIO-V2` sin mover la etiqueta. Aquí
-debe seguir apareciendo `V1`. Si aparece `V2`, el pin no sujeta y promover a producción no puede
-ser un solo gesto.
+## Lo que se comprobó, el 25-08-2026
+
+Con el catálogo fijado en `v0.1.0` y `main` ya en `V2`, las dos plataformas respondieron
+`CANARIO-V1 · vivo`. Eso confirmó de una vez que el plugin se resuelve desde otro repositorio, que
+las skills se descubren desde la raíz del subdirectorio, que llegan al modelo y que el `ref`
+sujeta aunque exista algo más nuevo.
+
+Después se movió el pin a `v0.2.0` para comprobar la otra mitad: que mover la etiqueta **sí**
+cambia lo que se sirve. Las dos juntas son el mecanismo completo de promoción.
+
+> **Una limitación observada y no diagnosticada del todo:** en la **app de ChatGPT** el plugin se
+> instala, aparece listado con su skill y la versión correcta, pero el cuerpo de la skill no llega
+> al modelo. En la pestaña de **Codex** funciona. No afecta a la arquitectura del catálogo, pero
+> sí a qué superficies pueden usar un saber, que es una pregunta de producto.

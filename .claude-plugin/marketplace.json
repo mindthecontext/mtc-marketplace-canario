@@ -13,7 +13,7 @@
         "source": "git-subdir",
         "url": "https://github.com/mindthecontext/mtc-canario.git",
         "path": "dist/claude",
-        "ref": "v0.1.0"
+        "ref": "v0.2.0"
       },
       "description": "Comprueba que el catálogo resuelve plugins desde otro repositorio y que el ref fija la versión.",
       "category": "utilities"
