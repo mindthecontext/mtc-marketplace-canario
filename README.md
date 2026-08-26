@@ -1,7 +1,7 @@
 # Catálogo canario
 
 Un catálogo que **no contiene ningún plugin**. Los referencia en
-[`mtc-canario`](https://github.com/mindthecontext/mtc-canario) con `git-subdir`, que es la forma
+[`plugin-canario`](https://github.com/mindthecontext/plugin-canario) con `git-subdir`, que es la forma
 en la que va a funcionar el catálogo de MindTheContext cuando cada saber viva en su repositorio.
 
 Existe para comprobar tres cosas que la documentación afirma y que nadie ha visto funcionar aquí:
@@ -50,3 +50,16 @@ cambia lo que se sirve. Las dos juntas son el mecanismo completo de promoción.
 > instala, aparece listado con su skill y la versión correcta, pero el cuerpo de la skill no llega
 > al modelo. En la pestaña de **Codex** funciona. No afecta a la arquitectura del catálogo, pero
 > sí a qué superficies pueden usar un saber, que es una pregunta de producto.
+
+## Por qué apunta al paquete y no a la fábrica
+
+Apuntaba a `mtc-canario`, que es donde se escribe el saber. Ya no: apunta a `plugin-canario`, que
+es lo que la fábrica **publica** al etiquetar una versión.
+
+La diferencia no es de gusto. La fábrica tiene que ser **privada** —lleva el servidor MCP dentro y
+sólo un repositorio privado puede usar el utillaje compartido de la organización— y un catálogo
+público que apunte a un repositorio privado no lo puede instalar nadie de fuera. El paquete es
+público precisamente para eso.
+
+Es la topología del ADR 0005 aplicada al canario, y de paso lo convierte en la prueba de que esa
+topología funciona.

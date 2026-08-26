@@ -8,8 +8,8 @@
       "name": "canario",
       "source": {
         "source": "git-subdir",
-        "url": "https://github.com/mindthecontext/mtc-canario.git",
-        "path": "dist/codex",
+        "url": "https://github.com/mindthecontext/plugin-canario.git",
+        "path": "codex",
         "ref": "v0.2.0"
       },
       "policy": {
