@@ -11,8 +11,8 @@
       "name": "canario",
       "source": {
         "source": "git-subdir",
-        "url": "https://github.com/mindthecontext/mtc-canario.git",
-        "path": "dist/claude",
+        "url": "https://github.com/mindthecontext/plugin-canario.git",
+        "path": "claude",
         "ref": "v0.2.0"
       },
       "description": "Comprueba que el catálogo resuelve plugins desde otro repositorio y que el ref fija la versión.",
